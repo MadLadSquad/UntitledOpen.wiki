@@ -1,3 +1,3 @@
 - [Home](https://github.com/MadLadSquad/UntitledOpen/wiki/Home)
 - [Building & Configuring](https://github.com/MadLadSquad/UntitledOpen/wiki/Building-and-configuration)
-- [Usage]()
+- [Usage](https://github.com/MadLadSquad/UntitledOpen/wiki/Usage)
