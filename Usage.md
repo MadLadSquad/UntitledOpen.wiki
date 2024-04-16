@@ -60,6 +60,33 @@ struct UOpen_Result
 };
 ```
 
+## Results
+### C
+In the C API, the `UOpen_Result` struct is returned:
+```cpp
+struct UOpen_Result
+{
+    UOpen_Status status;
+    UOpen_PickerOperation operation;
+    void* data;
+};
+```
+You can use the `status` member to check if the operation was successful. The `UOpen_Status`/`UOpen::Status` enum looks like this:
+```cpp
+enum UOpen_Status
+{
+    UOPEN_STATUS_ERROR,
+    UOPEN_STATUS_SUCCESS,
+    UOPEN_STATUS_CANCELLED
+};
+```
+On error or if cancelled by the user, nothing is allocated and therefore, nothing should be freed. 
+
+If you want to check the error message when an error is returned, use the `UOpen_getPickerError`/`UOpen::getPickerError` functions.
+
+### C++
+To get the status enum in the C++ API, simply call the `UOpen::Result::status()` function.
+
 ## Picking a single file, folder or saving a file
 When `UOPEN_PICK_FILE`, `UOPEN_PICK_FOLDER` or `UOPEN_SAVE_FILE` are used, there is only 1 directory returned.
 
