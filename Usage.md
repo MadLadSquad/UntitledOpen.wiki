@@ -5,6 +5,13 @@ To initialise the library, call `UOpen::init()` or `UOpen_init()` function. If u
 
 To destroy the library, all `UOpen::destroy` or `UOpen_destroy`. If using a window abstraction library, this should be called before you've destroyed the window.
 
+# Opening URIs
+UntitledOpen can open URIs using the default application for the given URI. Example:
+```cpp
+UOpen_openURI("https://google.com/"); # C API
+UOpen::openURI("https://google.com/"); # C++ API
+```
+
 # File picking
 This section starts with an introduction to the structures and enums that are used by the `pickFile` function. Read through it carefully.
 
