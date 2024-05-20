@@ -8,9 +8,10 @@ To destroy the library, all `UOpen::destroy` or `UOpen_destroy`. If using a wind
 # Opening URIs
 UntitledOpen can open URIs using the default application for the given URI. Example:
 ```cpp
-UOpen_openURI("https://google.com/"); # C API
-UOpen::openURI("https://google.com/"); # C++ API
+UOpen_openURI("https://google.com/", ""); # C API
+UOpen::openURI("https://google.com/", ""); # C++ API
 ```
+You can also provide a window ID. This is only useful for X11 and Wayland. See more [here](https://flatpak.github.io/xdg-desktop-portal/docs/window-identifiers.html).
 
 # File picking
 This section starts with an introduction to the structures and enums that are used by the `pickFile` function. Read through it carefully.
