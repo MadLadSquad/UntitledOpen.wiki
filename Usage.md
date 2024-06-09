@@ -1,9 +1,9 @@
 This library has 2 APIs: the C and the C++ API. Read both sections, as common sections are not explained twice.
 
 # Initialising and destroying the library
-To initialise the library, call `UOpen::init()` or `UOpen_init()` function. If using a window abstraction library, this should be called after you've created the window.
+To initialise the library, call `UOpen::init()` or `UOpen_init()`. When using a window abstraction library, this should be called after you've created the window.
 
-To destroy the library, all `UOpen::destroy` or `UOpen_destroy`. If using a window abstraction library, this should be called before you've destroyed the window.
+To destroy the library, call `UOpen::destroy` or `UOpen_destroy`. When using a window abstraction library, this should be called before you've destroyed the window.
 
 # Opening URIs
 UntitledOpen can open URIs using the default application for the given URI. Example:
@@ -40,7 +40,7 @@ struct UOpen_Filter
     const char* spec;
 };
 ```
-The `name` string represents a hint into the type of filtering that's done, while the `spec` strings represents a comma-separated list of file extensions. Example:
+The `name` string represents a hint into the type of filtering that's done, while the `spec` represents a comma-separated list of file extensions. Example:
 ```cpp
 { "Source code", "c,cpp,cc" }
 ```
@@ -90,7 +90,7 @@ enum UOpen_Status
     UOPEN_STATUS_CANCELLED
 };
 ```
-On error or if cancelled by the user, nothing is allocated and therefore, nothing should be freed. 
+On error, or if cancelled by the user, nothing is allocated and therefore, nothing should be freed.
 
 If you want to check the error message when an error is returned, use the `UOpen_getPickerError`/`UOpen::getPickerError` functions.
 
@@ -102,7 +102,7 @@ When `UOPEN_PICK_FILE`, `UOPEN_PICK_FOLDER` or `UOPEN_SAVE_FILE` are used, there
 
 When the `UOPEN_PICK_FOLDER` operation is set, the `defaultPath` argument is used. This is only used for folders, where you can set the default path to save to. It can freely be left to `""`.
 
-Additionally, any value in filters is unused.
+Additionally, any value in `filters` is unused.
 
 ### C++
 To get the value, use the returned C++ `Result` class. You can use the following:
