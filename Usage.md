@@ -13,7 +13,7 @@ UOpen::openURI("https://google.com/", ""); // C++ API
 ```
 You can also provide a window ID. This is only useful for X11 and Wayland. See more [here](https://flatpak.github.io/xdg-desktop-portal/docs/window-identifiers.html).
 
-If the link is unable to be opened, a `-1` will be returned, otherwise the function returns `0` on success.
+If the link is unable to be opened, `-1` will be returned, otherwise the function returns `0` on success.
 
 # File picking
 This section starts with an introduction to the structures and enums that are used by the `pickFile` function. Read through it carefully.
@@ -90,7 +90,7 @@ enum UOpen_Status
     UOPEN_STATUS_CANCELLED
 };
 ```
-On error, or if cancelled by the user, nothing is allocated and therefore, nothing should be freed.
+On error, or if cancelled by the user, nothing is allocated, and therefore nothing should be freed.
 
 If you want to check the error message when an error is returned, use the `UOpen_getPickerError`/`UOpen::getPickerError` functions.
 
@@ -117,7 +117,7 @@ When `UOPEN_PICK_FILE`, `UOPEN_PICK_FOLDER` or `UOPEN_SAVE_FILE` are used, there
 After you've used the string, you can free it using the `UOpen_freeResult(UOpen_Result* result)` function.
 
 ## Picking multiple files
-When `UOPEN_PICK_MULTIPLE` is set, there are more than 1 files that can be returned. For this reason, there are a couple of ways to iterate through these paths.
+When `UOPEN_PICK_MULTIPLE` is set, there is more than 1 file that can be returned. For this reason, there are a couple of ways to iterate through these paths.
 
 ### C
 In the C API, a for loop is used to iterate the paths like this:
