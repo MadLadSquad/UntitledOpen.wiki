@@ -19,7 +19,7 @@ If the link is unable to be opened, `-1` will be returned, otherwise the functio
 This section starts with an introduction to the structures and enums that are used by the `pickFile` function. Read through it carefully.
 
 ## File picking operations
-There are 4 file picker operations. They are represented by the `UOpen_PickerOperation`/`UOpen::PickerOperation` enums:
+There are 5 file picker operations. They are represented by the `UOpen_PickerOperation`/`UOpen::PickerOperation` enums:
 ```cpp
 enum PickerOperation
 {
@@ -27,6 +27,7 @@ enum PickerOperation
     UOPEN_PICK_MULTIPLE,
     UOPEN_PICK_FOLDER,
     UOPEN_SAVE_FILE,
+    UOPEN_PICK_MULTIPLE_FOLDERS,
 };
 ```
 Certain functionality may be enabled or disabled depending on the operation type you've selected.
@@ -124,11 +125,11 @@ In the C API, a for loop is used to iterate the paths like this:
 ```cpp
 for (size_t i = 0; i < UOpen_getPathCount(&result); i++)
 {
-    const char* path = UOpen_getPathMultiple(&result, i);
-    printf("%s\n", path)
+    char* path = (char*)UOpen_getPathMultiple(&result, i);
+    printf("%s\n", path);
     UOpen_freePathMultiple(path); // Frees the path
 }
-UOpen_freeResult(); // Frees the result, which also frees the array of paths
+UOpen_freeResult(&result); // Frees the result, which also frees the array of paths
 ```
 This can also be done in the C++ API like this:
 ```cpp
