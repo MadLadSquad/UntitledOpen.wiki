@@ -1,9 +1,12 @@
 This library has 2 APIs: the C and the C++ API. Read both sections, as common sections are not explained twice.
 
 # Initialising and destroying the library
-To initialise the library, call `UOpen::init()` or `UOpen_init()`. When using a window abstraction library, this should be called after you've created the window.
+To initialise the library, call `UOpen::init(void* displayHandle = nullptr)` or `UOpen_init(void* displayHandle)`. When using a window abstraction library, this should be called after you've created the window.
 
 To destroy the library, call `UOpen::destroy` or `UOpen_destroy`. When using a window abstraction library, this should be called before you've destroyed the window.
+
+> [!TIP]
+> Setting `displayHandle` argument to `nullptr` on Wayland allows us to place the picker's window over your window and to make your window its parent
 
 # Opening URIs
 UntitledOpen can open URIs using the default application for the given URI. Example:
@@ -49,9 +52,9 @@ The `name` string represents a hint into the type of filtering that's done, whil
 ## The `pickFile` function
 To pick a file, use the `pickFile` function. There are 2 definitions:
 ```cpp
-Result pickFile(PickerOperation op, const Filter* filters, size_t filtersNum, const char* defaultName = "", const char* defaultPath = nullptr);
+Result pickFile(PickerOperation op, const Filter* filters, size_t filtersNum, const char* defaultName = "", const char* defaultPath = nullptr, const char* title = "", const char* acceptLabel = "", const char* cancelLabel = "", WindowHandlePlatform windowHandlePlatform = UOPEN_WINDOW_HANDLE_PLATFORM_NONE, void* windowHandle = nullptr);
 
-Result pickFile(PickerOperation op, const std::vector<Filter>& filters, const char* defaultName = "", const char* defaultPath = nullptr);
+Result pickFile(PickerOperation op, const std::vector<Filter>& filters, const char* defaultName = "", const char* defaultPath = nullptr, const char* title = "", const char* acceptLabel = "", const char* cancelLabel = "", WindowHandlePlatform windowHandlePlatform = UOPEN_WINDOW_HANDLE_PLATFORM_NONE, void* windowHandle = nullptr);
 ```
 The `pickFile` functions return a `Result` variable. This is used to keep track of the strings that are returned after picking a file.
 
@@ -59,7 +62,26 @@ They both require a `PickerOperation` enum as their first argument. Depending on
 
 The 2 implementations only differ by what argument they take for filters. In the first case, filters are taken in a C-way using a C-style array and a size variable. In the second case, an `std::vector` of filters is used.
 
-Finally, the `defaultPath` variable sets a default path for the file picker. This is mostly ignored depending on the operating system. For example, on Unix-based systems it's completely ignored.
+The `defaultName` argument sets the default file name for the file picker. This is only used when picking folders.
+
+The `defaultPath` argument sets a default path for the file picker. This is ignored on most operating systems. For example, on Unix-based systems it's completely ignored.
+
+The `title` argument sets the picker window's title. This is platform- and file manager-dependent. 
+
+The `acceptLabel` and `cancelLabel` arguments set the picker's accept button and cancel button's labels respectively. This is platform- and file manager-dependent.
+
+The `windowHandlePlatform` and `windowHandle` arguments are used when your application has a window and you want the picker window to be parented by your own window. This is important because the picker window will open predictably over your own app's window. The first argument is an enum of type `UOpen::WindowHandlePlatform`, which looks like this:
+```cpp
+enum WindowHandlePlatform
+{
+    UOPEN_WINDOW_HANDLE_PLATFORM_NONE,
+    UOPEN_WINDOW_HANDLE_PLATFORM_WIN32,
+    UOPEN_WINDOW_HANDLE_PLATFORM_COCOA,
+    UOPEN_WINDOW_HANDLE_PLATFORM_X11,
+    UOPEN_WINDOW_HANDLE_PLATFORM_WAYLAND
+};
+```
+After setting the correct platform set `windowHandle` to your window's handle pointer.
 
 In the C API, the first definition is used, which is named `UOpen_pickFile`. Apart from that, the result is a C result struct that looks like this:
 ```cpp
@@ -147,3 +169,6 @@ for (auto& a : result.getPaths())
     std::cout << a << std::endl;
 }
 ```
+
+## Updating the Wayland display handle
+Usually one sets the Wayland display handle when calling `UOpen::init()` and doesn't need to change it after that, however if you do need to update the handle run the `UOpen::updateWaylandDisplay(void* display)` function.
